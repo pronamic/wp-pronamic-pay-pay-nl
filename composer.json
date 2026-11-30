@@ -39,12 +39,12 @@
 			"roots/wordpress-core-installer": true
 		},
 		"platform": {
-			"php": "8.2.27"
+			"php": "8.3.16"
 		},
 		"wp-slug": "pronamic-pay-pay-nl"
 	},
 	"require": {
-		"php": ">=8.2",
+		"php": ">=8.3",
 		"automattic/jetpack-autoloader": "^3.0 || ^4.0 || ^5.0 || ^6.0",
 		"pronamic/wp-http": "^1.2",
 		"wp-pay/core": "^4.35"

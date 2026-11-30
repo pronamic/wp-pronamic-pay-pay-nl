@@ -9,7 +9,7 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 ### Changed
 
 - Switched to the SolveBeam WordPress plugin boilerplate setup; the repository can now be built and used as a standalone plugin.
-- Raised the minimum PHP version to 8.2, as already required by `wp-pay/core`.
+- Raised the minimum PHP version to 8.3.
 
 ### Removed
 
