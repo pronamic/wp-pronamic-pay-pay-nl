@@ -6,9 +6,17 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+## [4.8.0] - 2026-11-30
+
 ### Added
 
 - Added support for Pay. exchange calls (webhooks), so payment statuses are also updated if the customer does not return to the website ([#5](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/5)).
+- Added support for refunds ([#15](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/15), [#23](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/23)).
+- Added support for pending, expired, failed, on hold and authorized payment statuses ([#15](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/15), [#19](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/19), [#21](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/21)).
+- Added payment methods Visa, Mastercard and American Express ([#15](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/15)).
+- Added an optional token code setting for authentication ([#15](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/15)).
+- Added payment method status based on the payment methods that are active at Pay. ([#15](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/15)).
+- Added a Dutch (`nl_NL`) translation.
 
 ### Changed
 
@@ -17,6 +25,7 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 - Changed the text domain from `pronamic_ideal` to `pronamic-pay-pay-nl`.
 - Improved error messages for denied requests and rate limiting, and added Pay. error codes to error messages ([#12](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12)).
 - Errors while updating the payment status are now added as payment note ([#12](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12)).
+- Switched to the Pay. Order API for payments ([#15](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/15)).
 
 ### Fixed
 
@@ -26,6 +35,18 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 ### Removed
 
 - Removed Grunt.
+- Removed the `Error` class ([#15](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/15)).
+
+### Composer
+
+- Changed `php` from `>=7.4` to `>=8.3`.
+- Changed `wp-pay/core` from `^4.6` to `^4.35`.
+- Added `automattic/jetpack-autoloader` `^3.0 || ^4.0 || ^5.0 || ^6.0`.
+- Added `pronamic/wp-http` `^1.2`.
+
+Full set of changes: [`4.7.0...4.8.0`][4.8.0]
+
+[4.8.0]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/v4.7.0...v4.8.0
 
 ## [4.7.0] - 2026-01-05
 
@@ -254,7 +275,7 @@ Full set of changes: [`4.4.0...4.5.0`][4.5.0]
 ## 1.0.0 - 2014-12-15
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/4.4.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/v4.8.0...HEAD
 [4.4.0]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/4.3.0...4.4.0
 [4.3.0]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/4.2.0...4.3.0
 [4.2.0]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/4.1.0...4.2.0
