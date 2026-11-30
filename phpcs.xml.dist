@@ -29,4 +29,22 @@
 	<rule ref="WordPress.DB.SlowDBQuery.slow_db_query_meta_key">
 		<exclude-pattern>/src/Integration.php</exclude-pattern>
 	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="pronamic-pay-pay-nl" />
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.Utils.I18nTextDomainFixer">
+		<properties>
+			<property name="old_text_domain" type="array">
+				<element value="pronamic_ideal" />
+			</property>
+
+			<property name="new_text_domain" value="pronamic-pay-pay-nl" />
+		</properties>
+	</rule>
 </ruleset>

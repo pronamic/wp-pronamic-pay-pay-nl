@@ -441,7 +441,7 @@ class Gateway extends Core_Gateway {
 
 		if ( empty( $transaction_id ) ) {
 			throw new \Exception(
-				__( 'Unable to create refund for payment without transaction ID.', 'pronamic_ideal' )
+				__( 'Unable to create refund for payment without transaction ID.', 'pronamic-pay-pay-nl' )
 			);
 		}
 
@@ -468,7 +468,7 @@ class Gateway extends Core_Gateway {
 			throw new \Exception(
 				sprintf(
 					/* translators: %s: transaction ID */
-					__( 'Unable to create refund for transaction with transaction ID: %s', 'pronamic_ideal' ),
+					__( 'Unable to create refund for transaction with transaction ID: %s', 'pronamic-pay-pay-nl' ),
 					$transaction_id
 				)
 			);

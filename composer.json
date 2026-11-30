@@ -74,6 +74,8 @@
 			"rsync --recursive --verbose --exclude-from=.distignore --exclude=/vendor/ ./ ./build/stage-1/",
 			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/",
 			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/pronamic-pay-pay-nl/",
+			"vendor/bin/wp i18n make-pot ./build/pronamic-pay-pay-nl/ --slug=pronamic-pay-pay-nl",
+			"vendor/bin/wp i18n make-mo ./build/pronamic-pay-pay-nl/languages/",
 			"vendor/bin/wp dist-archive ./build/pronamic-pay-pay-nl/ --plugin-dirname=pronamic-pay-pay-nl --force"
 		],
 		"ci": [
@@ -84,6 +86,11 @@
 		],
 		"coverage": "XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-clover build/logs/clover.xml --coverage-text",
 		"coveralls": "vendor/bin/php-coveralls -v",
+		"make-pot": [
+			"@build",
+			"rsync --recursive --delete --verbose ./build/pronamic-pay-pay-nl/languages/ ./languages/",
+			"vendor/bin/wp i18n update-po ./languages/pronamic-pay-pay-nl.pot"
+		],
 		"phpcbf": "XDEBUG_MODE=off vendor/bin/phpcbf",
 		"phpcs": "XDEBUG_MODE=off vendor/bin/phpcs -s -v",
 		"phplint": "vendor/bin/phplint lint",

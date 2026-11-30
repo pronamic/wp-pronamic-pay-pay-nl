@@ -10,6 +10,7 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 - Switched to the SolveBeam WordPress plugin boilerplate setup; the repository can now be built and used as a standalone plugin.
 - Raised the minimum PHP version to 8.3.
+- Changed the text domain from `pronamic_ideal` to `pronamic-pay-pay-nl`.
 
 ### Removed
 

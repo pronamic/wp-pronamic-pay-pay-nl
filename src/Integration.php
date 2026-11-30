@@ -51,28 +51,28 @@ class Integration extends AbstractGatewayIntegration {
 		$fields[] = [
 			'section'  => 'general',
 			'meta_key' => '_pronamic_gateway_pay_nl_token_code',
-			'title'    => \__( 'Token code', 'pronamic_ideal' ),
+			'title'    => \__( 'Token code', 'pronamic-pay-pay-nl' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
-			'tooltip'  => \__( 'Optional. Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic_ideal' ),
+			'tooltip'  => \__( 'Optional. Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic-pay-pay-nl' ),
 		];
 
 		$fields[] = [
 			'section'  => 'general',
 			'meta_key' => '_pronamic_gateway_pay_nl_token',
-			'title'    => \__( 'API token', 'pronamic_ideal' ),
+			'title'    => \__( 'API token', 'pronamic-pay-pay-nl' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
-			'tooltip'  => \__( 'API token as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic_ideal' ),
+			'tooltip'  => \__( 'API token as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic-pay-pay-nl' ),
 		];
 
 		$fields[] = [
 			'section'  => 'general',
 			'meta_key' => '_pronamic_gateway_pay_nl_service_id',
-			'title'    => \__( 'Service ID', 'pronamic_ideal' ),
+			'title'    => \__( 'Service ID', 'pronamic-pay-pay-nl' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
-			'tooltip'  => \__( 'Service ID as mentioned at <strong>Settings → Sales locations</strong> in the Pay. dashboard.', 'pronamic_ideal' ),
+			'tooltip'  => \__( 'Service ID as mentioned at <strong>Settings → Sales locations</strong> in the Pay. dashboard.', 'pronamic-pay-pay-nl' ),
 		];
 
 		return $fields;

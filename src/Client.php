@@ -114,7 +114,7 @@ class Client {
 			throw new \Exception(
 				\sprintf(
 					/* translators: %s: error message */
-					__( 'Request to Pay.nl failed: "%s".', 'pronamic_ideal' ),
+					__( 'Request to Pay.nl failed: "%s".', 'pronamic-pay-pay-nl' ),
 					$e->getMessage()
 				)
 			);
@@ -130,7 +130,7 @@ class Client {
 			throw new \Exception(
 				\sprintf(
 					/* translators: %s: HTTP status code */
-					__( 'Unknown response from Pay.nl with status code %s.', 'pronamic_ideal' ),
+					__( 'Unknown response from Pay.nl with status code %s.', 'pronamic-pay-pay-nl' ),
 					$response->status()
 				)
 			);
@@ -145,7 +145,7 @@ class Client {
 			throw new \Exception(
 				\sprintf(
 					/* translators: %s: HTTP status code */
-					__( 'Error response from Pay.nl with status code %s.', 'pronamic_ideal' ),
+					__( 'Error response from Pay.nl with status code %s.', 'pronamic-pay-pay-nl' ),
 					$response->status()
 				)
 			);

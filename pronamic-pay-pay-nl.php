@@ -13,6 +13,9 @@
  *
  * License: GPL-3.0-or-later
  *
+ * Text Domain: pronamic-pay-pay-nl
+ * Domain Path: /languages/
+ *
  * GitHub URI: https://github.com/pronamic/wp-pronamic-pay-pay-nl
  *
  * @author    Pronamic <info@pronamic.eu>
