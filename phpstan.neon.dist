@@ -3,3 +3,5 @@ parameters:
 	level: 9
 	paths:
 		- src/
+	scanFiles:
+		- vendor/woocommerce/action-scheduler/functions.php

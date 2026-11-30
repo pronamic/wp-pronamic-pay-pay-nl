@@ -6,6 +6,10 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+### Added
+
+- Added support for Pay. exchange calls (webhooks), so payment statuses are also updated if the customer does not return to the website ([#5](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/5)).
+
 ### Changed
 
 - Switched to the SolveBeam WordPress plugin boilerplate setup; the repository can now be built and used as a standalone plugin.

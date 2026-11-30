@@ -49,6 +49,9 @@ class Gateway extends Core_Gateway {
 		$this->supports = [
 			'payment_status_request',
 			'refunds',
+			'webhook',
+			'webhook_log',
+			'webhook_no_config',
 		];
 
 		// Client.
@@ -275,6 +278,35 @@ class Gateway extends Core_Gateway {
 	}
 
 	/**
+	 * Get exchange URL.
+	 *
+	 * The payment key is part of the path, because Pay. can add query parameters to the URL.
+	 *
+	 * @link https://developer.pay.nl/docs/handling-the-exchange-calls
+	 *
+	 * @param Payment $payment Payment.
+	 * @return string|null Exchange URL, null if Pay. can't reach this site.
+	 */
+	private function get_exchange_url( Payment $payment ): ?string {
+		$payment_id = $payment->get_id();
+		$key        = $payment->key;
+
+		if ( null === $payment_id || ! \is_string( $key ) || '' === $key ) {
+			return null;
+		}
+
+		$url = \rest_url( \sprintf( 'pronamic-pay/pay-nl/v1/exchange/%d/%s', $payment_id, $key ) );
+
+		$host = (string) \wp_parse_url( $url, \PHP_URL_HOST );
+
+		if ( 'localhost' === $host || \str_ends_with( $host, '.local' ) || \str_ends_with( $host, '.test' ) ) {
+			return null;
+		}
+
+		return $url;
+	}
+
+	/**
 	 * Start.
 	 *
 	 * @see Core_Gateway::start()
@@ -376,6 +408,13 @@ class Gateway extends Core_Gateway {
 
 		if ( null !== $description && '' !== $description ) {
 			$request['description'] = \mb_substr( $description, 0, 32 );
+		}
+
+		// Exchange URL.
+		$exchange_url = $this->get_exchange_url( $payment );
+
+		if ( null !== $exchange_url ) {
+			$request['exchangeUrl'] = $exchange_url;
 		}
 
 		// Create order.
