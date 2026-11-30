@@ -14,3 +14,15 @@
 
 *	[Pay.nl](https://www.pay.nl/)
 *	[Paynl - Handleiding transactie API V1](http://pronamic.nl/wp-content/uploads/2014/09/Paynl-Handleiding-transactie-API-V1.pdf)
+
+## Development
+
+This library can run in [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/) with the [Pronamic Pay](https://wordpress.org/plugins/pronamic-ideal/) plugin. The `JETPACK_AUTOLOAD_DEV` constant makes the Jetpack autoloader prefer the `./src/` files of this repository over the version bundled in the plugin.
+
+```
+composer install
+npm install
+npm start
+```
+
+The autoloader only prefers `dev-*` versions. On a numeric branch (`4.x`) or a checked out tag, use `COMPOSER_ROOT_VERSION=dev-main composer install`.

@@ -9,6 +9,8 @@
 	<rule ref="PronamicWP">
 		<exclude name="Squiz.Commenting" />
 
+		<exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.namespaceFound" />
+
 		<exclude name="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase" />
 
 		<exclude name="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents" />
