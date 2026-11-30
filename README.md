@@ -2,13 +2,11 @@
 
 **Pay.nl driver for the WordPress payment processing library.**
 
-[![Build Status](https://travis-ci.org/wp-pay-gateways/pay-nl.svg?branch=develop)](https://travis-ci.org/wp-pay-gateways/pay-nl)
-[![Coverage Status](https://coveralls.io/repos/wp-pay-gateways/pay-nl/badge.svg?branch=master&service=github)](https://coveralls.io/github/wp-pay-gateways/pay-nl?branch=master)
-[![Latest Stable Version](https://poser.pugx.org/wp-pay-gateways/pay-nl/v/stable.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
-[![Total Downloads](https://poser.pugx.org/wp-pay-gateways/pay-nl/downloads.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
-[![Latest Unstable Version](https://poser.pugx.org/wp-pay-gateways/pay-nl/v/unstable.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
-[![License](https://poser.pugx.org/wp-pay-gateways/pay-nl/license.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
-[![Built with Grunt](https://cdn.gruntjs.com/builtwith.svg)](http://gruntjs.com/)
+[![CI](https://github.com/pronamic/wp-pronamic-pay-pay-nl/actions/workflows/ci.yaml/badge.svg)](https://github.com/pronamic/wp-pronamic-pay-pay-nl/actions/workflows/ci.yaml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/wp-pay-gateways/pay-nl.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
+[![PHP from Packagist](https://img.shields.io/packagist/php-v/wp-pay-gateways/pay-nl.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
+[![Total Downloads](https://img.shields.io/packagist/dt/wp-pay-gateways/pay-nl.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
+[![License](https://img.shields.io/packagist/l/wp-pay-gateways/pay-nl.svg)](https://packagist.org/packages/wp-pay-gateways/pay-nl)
 
 ## Documentation
 
@@ -26,3 +24,24 @@ npm start
 ```
 
 The autoloader only prefers `dev-*` versions. On a numeric branch (`4.x`) or a checked out tag, use `COMPOSER_ROOT_VERSION=dev-main composer install`.
+
+The `.wp-env.json` maps the plugin twice; only the `-dev` version is activated on start:
+
+| Mount path | Source | Purpose |
+|---|---|---|
+| `wp-content/plugins/pronamic-pay-pay-nl-dev` | `./` | Live development |
+| `wp-content/plugins/pronamic-pay-pay-nl` | `./build/pronamic-pay-pay-nl/` | Built distribution version |
+
+### Build
+
+```
+composer run build
+```
+
+### Checks
+
+```
+composer run ci
+```
+
+`composer run rector` modifies files, use `vendor/bin/rector --dry-run` to preview.

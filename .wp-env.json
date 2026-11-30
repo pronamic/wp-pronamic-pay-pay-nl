@@ -14,12 +14,18 @@
 		"https://downloads.wordpress.org/plugin/pronamic-ideal.zip",
 		"https://downloads.wordpress.org/plugin/query-monitor.zip",
 		"https://downloads.wordpress.org/plugin/wp-rest-api-log.zip",
-		"https://downloads.wordpress.org/plugin/wp-plugin-dependencies.zip",
-		"."
+		"https://downloads.wordpress.org/plugin/wp-plugin-dependencies.zip"
 	],
 	"config": {
 		"JETPACK_AUTOLOAD_DEV": true,
 		"PRONAMIC_PAY_DEBUG": true
 	},
-	"testsEnvironment": false
+	"testsEnvironment": false,
+	"mappings": {
+		"wp-content/plugins/pronamic-pay-pay-nl-dev": "./",
+		"wp-content/plugins/pronamic-pay-pay-nl": "./build/pronamic-pay-pay-nl/"
+	},
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli wp plugin activate pronamic-pay-pay-nl-dev"
+	}
 }

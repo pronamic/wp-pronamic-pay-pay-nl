@@ -5,9 +5,6 @@
 /composer.lock
 /vendor/
 
-# Composer bin plugin
-/vendor-bin/**/vendor
-
 # Eclipse
 /.buildpath
 /.project
@@ -17,9 +14,16 @@
 /package-lock.json
 /node_modules/
 
+# PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache
+
 # wp-env
 /.wp-env.override.json
 
 # WordPress
 /wordpress/
 /wp-content/
+
+# macOS
+.DS_Store

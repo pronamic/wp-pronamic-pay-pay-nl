@@ -5,7 +5,15 @@ All notable changes to this project will be documented in this file.
 This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a CHANGELOG](http://keepachangelog.com/).
 
 ## [Unreleased][unreleased]
--
+
+### Changed
+
+- Switched to the SolveBeam WordPress plugin boilerplate setup; the repository can now be built and used as a standalone plugin.
+- Raised the minimum PHP version to 8.2, as already required by `wp-pay/core`.
+
+### Removed
+
+- Removed Grunt.
 
 ## [4.7.0] - 2026-01-05
 

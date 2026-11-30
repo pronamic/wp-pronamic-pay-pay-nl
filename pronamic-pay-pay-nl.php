@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: Pronamic Pay Pay.nl (development)
+ * Plugin Name: Pronamic Pay with Pay.
  * Plugin URI: https://github.com/pronamic/wp-pronamic-pay-pay-nl
- * Description: Development plugin that loads the Pay.nl library from this repository in the Pronamic Pay plugin, via the Jetpack autoloader and the `JETPACK_AUTOLOAD_DEV` constant.
+ * Description: Accept payments in WordPress via Pay. with the Pronamic Pay payment processing library.
  *
  * Version: 4.7.0
+ * Requires at least: 5.9
  * Requires PHP: 8.2
- * Requires Plugins: pronamic-ideal
  *
  * Author: Pronamic
  * Author URI: https://www.pronamic.eu/
@@ -27,8 +27,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Autoload.
- *
- * The Pronamic Pay plugin already registers the Pay.nl gateway integration,
- * so loading the autoloader is all that is needed here.
  */
 require_once __DIR__ . '/vendor/autoload_packages.php';
+
+/**
+ * Bootstrap.
+ */
+\Pronamic\WordPress\Pay\Plugin::instance(
+	[
+		'action_scheduler' => __DIR__ . '/vendor/woocommerce/action-scheduler/action-scheduler.php',
+		'file'             => __FILE__,
+	]
+);
+
+add_filter(
+	'pronamic_pay_gateways',
+	static function ( $gateways ) {
+		// The Pronamic Pay plugin (`pronamic-ideal`) also registers this gateway.
+		foreach ( $gateways as $gateway ) {
+			if ( $gateway instanceof \Pronamic\WordPress\Pay\Gateways\PayNL\Integration && 'pay_nl' === $gateway->get_id() ) {
+				return $gateways;
+			}
+		}
+
+		$gateways[] = new \Pronamic\WordPress\Pay\Gateways\PayNL\Integration();
+
+		return $gateways;
+	},
+	20
+);

@@ -412,7 +412,7 @@ class Gateway extends Core_Gateway {
 			return;
 		}
 
-		if ( ! is_object( $result ) || ! isset( $result->status->code ) ) {
+		if ( ! isset( $result->status->code ) ) {
 			return;
 		}
 
@@ -464,7 +464,7 @@ class Gateway extends Core_Gateway {
 		$result = $this->client->create_refund( $transaction_id, $request );
 
 		// Check refund result.
-		if ( ! is_object( $result ) || isset( $result->title ) ) {
+		if ( isset( $result->title ) ) {
 			throw new \Exception(
 				sprintf(
 					/* translators: %s: transaction ID */

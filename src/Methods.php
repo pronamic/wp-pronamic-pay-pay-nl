@@ -204,7 +204,7 @@ class Methods {
 	 * @return null|string
 	 */
 	public static function transform( $payment_method ) {
-		if ( ! is_scalar( $payment_method ) ) {
+		if ( ! is_string( $payment_method ) ) {
 			return null;
 		}
 

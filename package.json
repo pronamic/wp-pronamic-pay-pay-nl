@@ -1,48 +1,57 @@
 {
-  "name": "pay-nl",
-  "version": "4.7.0",
-  "description": "Pay.nl driver for the WordPress payment processing library.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/wp-pay-gateways/pay-nl"
-  },
-  "keywords": [
-    "wordpress",
-    "wp",
-    "pay",
-    "pay-nl",
-    "ideal",
-    "gateway",
-    "pronamic"
-  ],
-  "author": {
-    "name": "Pronamic",
-    "email": "info@pronamic.nl",
-    "url": "http://www.pronamic.nl/"
-  },
-  "contributors": [
-    {
-      "name": "Remco Tolsma",
-      "email": "info@remcotolsma.nl",
-      "url": "http://www.remcotolsma.nl/"
-    }
-  ],
-  "license": "GPL-3.0",
-  "bugs": {
-    "url": "https://github.com/wp-pay-gateways/pay-nl/issues"
-  },
-  "homepage": "http://www.wp-pay.org/gateways/pay-nl/",
-  "scripts": {
-    "start": "wp-env start"
-  },
-  "devDependencies": {
-    "@wordpress/env": "^12.2.0",
-    "grunt": "^1.0.4",
-    "grunt-contrib-jshint": "^2.1.0",
-    "grunt-phpcs": "^0.4.0",
-    "grunt-phplint": "0.1.0",
-    "grunt-phpmd": "^0.1.1",
-    "grunt-phpunit": "^0.3.6",
-    "load-grunt-tasks": "^5.1.0"
-  }
+	"name": "@pronamic/wp-pronamic-pay-pay-nl",
+	"version": "4.7.0",
+	"description": "Pay.nl driver for the WordPress payment processing library.",
+	"author": {
+		"name": "Pronamic",
+		"email": "info@pronamic.nl",
+		"url": "http://www.pronamic.nl/"
+	},
+	"license": "GPL-3.0-or-later",
+	"keywords": [
+		"wordpress",
+		"wp",
+		"pay",
+		"pay-nl",
+		"ideal",
+		"gateway",
+		"pronamic"
+	],
+	"homepage": "http://www.wp-pay.org/gateways/pay-nl/",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/pronamic/wp-pronamic-pay-pay-nl"
+	},
+	"contributors": [
+		{
+			"name": "Remco Tolsma",
+			"email": "info@remcotolsma.nl",
+			"url": "http://www.remcotolsma.nl/"
+		}
+	],
+	"bugs": {
+		"url": "https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.2.0",
+		"@wordpress/prettier-config": "^5.2.0",
+		"@wordpress/scripts": "^37.2.0",
+		"prettier": "npm:wp-prettier@^3.9.6"
+	},
+	"prettier": "@wordpress/prettier-config",
+	"npmpackagejsonlint": {
+		"extends": "@wordpress/npm-package-json-lint-config",
+		"rules": {
+			"valid-values-license": [
+				"error",
+				[
+					"GPL-3.0-or-later"
+				]
+			]
+		}
+	},
+	"scripts": {
+		"start": "wp-env start",
+		"lint:pkg-json": "wp-scripts lint-pkg-json"
+	}
 }

@@ -173,6 +173,10 @@ class Client {
 
 		if ( \property_exists( $result, 'violations' ) && is_array( $result->violations ) ) {
 			foreach ( $result->violations as $violation ) {
+				if ( ! is_object( $violation ) || ! isset( $violation->message ) ) {
+					continue;
+				}
+
 				$message .= ' ' . $violation->message;
 
 				if ( \property_exists( $violation, 'propertyPath' ) && null !== $violation->propertyPath ) {
