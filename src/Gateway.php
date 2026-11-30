@@ -69,28 +69,26 @@ class Gateway extends Core_Gateway {
 		$this->register_payment_method( new PaymentMethod( PaymentMethods::RIVERTY ) );
 		$this->register_payment_method( new PaymentMethod( PaymentMethods::SOFORT ) );
 		$this->register_payment_method( new PaymentMethod( PaymentMethods::SPRAYPAY ) );
-        $this->register_payment_method(new PaymentMethod(PaymentMethods::VISA));
-        $this->register_payment_method(new PaymentMethod(PaymentMethods::MASTERCARD));
-        $this->register_payment_method(new PaymentMethod(PaymentMethods::AMERICAN_EXPRESS));
-
+		$this->register_payment_method( new PaymentMethod( PaymentMethods::VISA ) );
+		$this->register_payment_method( new PaymentMethod( PaymentMethods::MASTERCARD ) );
+		$this->register_payment_method( new PaymentMethod( PaymentMethods::AMERICAN_EXPRESS ) );
 	}
 
-    /**
-     * Get payment methods.
-     *
-     * @param array<string, string> $args Query arguments.
-     * @return PaymentMethodsCollection
-     */
-    public function get_payment_methods( array $args = [] ): PaymentMethodsCollection {
-        try {
-            $this->maybe_enrich_payment_methods();
+	/**
+	 * Get payment methods.
+	 *
+	 * @param array<string, string> $args Query arguments.
+	 * @return PaymentMethodsCollection
+	 */
+	public function get_payment_methods( array $args = [] ): PaymentMethodsCollection {
+		try {
+			$this->maybe_enrich_payment_methods();
 		} catch ( \Exception $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- No problem.
-            // No problem.
-        }
+			// No problem.
+		}
 
-        return parent::get_payment_methods( $args );
-    }
-
+		return parent::get_payment_methods( $args );
+	}
 
 	/**
 	 * Maybe enrich payment methods.

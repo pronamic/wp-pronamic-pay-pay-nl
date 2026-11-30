@@ -18,7 +18,7 @@ class Integration extends AbstractGatewayIntegration {
 	/**
 	 * Construct Pay.nl integration.
 	 *
-	 * @param array $args Arguments.
+	 * @param array<string, mixed> $args Arguments.
 	 */
 	public function __construct( $args = [] ) {
 		$args = wp_parse_args(
@@ -43,7 +43,7 @@ class Integration extends AbstractGatewayIntegration {
 	/**
 	 * Get settings fields.
 	 *
-	 * @return array
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_settings_fields() {
 		$fields = [];
@@ -98,6 +98,12 @@ class Integration extends AbstractGatewayIntegration {
 		);
 	}
 
+	/**
+	 * Get config.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return Config
+	 */
 	public function get_config( $post_id ) {
 		$config = new Config();
 

@@ -2,7 +2,7 @@
 
 namespace Pronamic\WordPress\Pay\Gateways\PayNL;
 
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 use Pronamic\WordPress\Pay\Payments\PaymentStatus as Core_Statuses;
 
 /**
@@ -14,7 +14,7 @@ use Pronamic\WordPress\Pay\Payments\PaymentStatus as Core_Statuses;
  * @version 2.0.4
  * @since   1.0.0
  */
-class StatusesTest extends \PHPUnit_Framework_TestCase {
+class StatusesTest extends TestCase {
 	/**
 	 * Test transform.
 	 *
@@ -28,11 +28,25 @@ class StatusesTest extends \PHPUnit_Framework_TestCase {
 
 	public function states_matrix_provider() {
 		return [
+			[ Statuses::PENDING, Core_Statuses::OPEN ],
+			[ Statuses::PENDING_DATA, Core_Statuses::OPEN ],
+			[ Statuses::PENDING_BANK, Core_Statuses::OPEN ],
+			[ Statuses::PENDING_FUNDS, Core_Statuses::OPEN ],
+			[ Statuses::PARTIAL_PAYMENT, Core_Statuses::OPEN ],
 			[ Statuses::PAID, Core_Statuses::SUCCESS ],
+			[ Statuses::AUTHORIZED, Core_Statuses::AUTHORIZED ],
 			[ Statuses::PARTLY_CAPTURED, Core_Statuses::AUTHORIZED ],
 			[ Statuses::CANCELLED, Core_Statuses::CANCELLED ],
 			[ Statuses::DENIED_BY_CONSUMER, Core_Statuses::CANCELLED ],
+			[ Statuses::VOIDED, Core_Statuses::CANCELLED ],
 			[ Statuses::DENIED_BY_PROCESSOR, Core_Statuses::FAILURE ],
+			[ Statuses::FAILURE, Core_Statuses::FAILURE ],
+			[ Statuses::EXPIRED, Core_Statuses::EXPIRED ],
+			[ Statuses::CHECK_AMOUNT, Core_Statuses::ON_HOLD ],
+			[ Statuses::VERIFY, Core_Statuses::ON_HOLD ],
+			[ '100', Core_Statuses::SUCCESS ],
+			[ '-90', Core_Statuses::CANCELLED ],
+			[ null, null ],
 			[ 'not existing status', null ],
 		];
 	}
