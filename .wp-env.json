@@ -1,5 +1,7 @@
 {
 	"core": null,
+	"phpVersion": "8.3",
+	"autoPort": true,
 	"plugins": [
 		"pronamic/wp-env-quick-login",
 		"pronamic/wp-pronamic-pay-test-helper",
@@ -9,11 +11,15 @@
 		"https://downloads.wordpress.org/plugin/one-time-login.zip",
 		"https://downloads.wordpress.org/plugin/plugin-check.0.2.3.zip",
 		"https://downloads.wordpress.org/plugin/pronamic-client.zip",
+		"https://downloads.wordpress.org/plugin/pronamic-ideal.zip",
 		"https://downloads.wordpress.org/plugin/query-monitor.zip",
 		"https://downloads.wordpress.org/plugin/wp-rest-api-log.zip",
-		"https://downloads.wordpress.org/plugin/wp-plugin-dependencies.zip"
+		"https://downloads.wordpress.org/plugin/wp-plugin-dependencies.zip",
+		"."
 	],
 	"config": {
+		"JETPACK_AUTOLOAD_DEV": true,
 		"PRONAMIC_PAY_DEBUG": true
-	}
+	},
+	"testsEnvironment": false
 }

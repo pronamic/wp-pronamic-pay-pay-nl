@@ -32,7 +32,11 @@
     "url": "https://github.com/wp-pay-gateways/pay-nl/issues"
   },
   "homepage": "http://www.wp-pay.org/gateways/pay-nl/",
+  "scripts": {
+    "start": "wp-env start"
+  },
   "devDependencies": {
+    "@wordpress/env": "^12.2.0",
     "grunt": "^1.0.4",
     "grunt-contrib-jshint": "^2.1.0",
     "grunt-phpcs": "^0.4.0",
