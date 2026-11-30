@@ -165,4 +165,110 @@ class ClientTest extends \WP_UnitTestCase {
 
 		return $data;
 	}
+
+	/**
+	 * Mock response to all requests.
+	 *
+	 * @param array|\WP_Error $response Response.
+	 */
+	private function mock_response( $response ) {
+		add_filter( 'pre_http_request', fn() => $response, 20 );
+	}
+
+	/**
+	 * Request the order status and return the exception.
+	 *
+	 * @return \Exception
+	 */
+	private function get_request_exception() {
+		$config = new Config();
+
+		$config->token_code = 'AT-1234-5678';
+		$config->token      = 'test-api-token';
+		$config->service_id = 'SL-1234-5678';
+
+		$client = new Client( $config );
+
+		try {
+			$client->get_order_status( '1234' );
+		} catch ( \Exception $e ) {
+			return $e;
+		}
+
+		$this->fail( 'Expected exception was not thrown.' );
+	}
+
+	/**
+	 * Test error message.
+	 *
+	 * @link https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12
+	 *
+	 * @dataProvider error_message_provider
+	 *
+	 * @param int    $status   HTTP status code.
+	 * @param string $body     Response body.
+	 * @param string $expected Expected message.
+	 */
+	public function test_error_message( $status, $body, $expected ) {
+		$this->mock_response(
+			[
+				'headers'  => [],
+				'body'     => $body,
+				'response' => [
+					'code'    => $status,
+					'message' => '',
+				],
+				'cookies'  => [],
+				'filename' => null,
+			]
+		);
+
+		$exception = $this->get_request_exception();
+
+		$this->assertSame( $expected, $exception->getMessage() );
+		$this->assertSame( 0, $exception->getCode() );
+		$this->assertStringNotContainsString( 'test-api-token', $exception->getMessage() );
+	}
+
+	/**
+	 * Error message provider.
+	 *
+	 * @return array
+	 */
+	public function error_message_provider() {
+		$denied = 'Pay. denied the request (HTTP status code %s). Please check the token code, API token and service ID in the gateway configuration.';
+
+		return [
+			'401 empty'             => [ 401, '', sprintf( $denied, 401 ) ],
+			'403 empty'             => [ 403, '', sprintf( $denied, 403 ) ],
+			'403 HTML'              => [ 403, '<html><body>test-api-token</body></html>', sprintf( $denied, 403 ) ],
+			'403 described'         => [ 403, '{"code":"PAY-2126","title":"The used Authentication does not have access to this terminal.","detail":""}', 'The used Authentication does not have access to this terminal. (PAY-2126)' ],
+			'404 empty detail'      => [ 404, '{"type":"https:\/\/developer.pay.nl\/docs\/error-codes","code":"PAY-2001","title":"De gevraagde bestelling kon niet worden gevonden.","detail":""}', 'De gevraagde bestelling kon niet worden gevonden. (PAY-2001)' ],
+			'422 connect'           => [ 422, '{"code":"PAY-2002","title":"The order amount is too low.","detail":"Order amount [0] is lower than the minimum of [1]"}', 'Order amount [0] is lower than the minimum of [1] (PAY-2002)' ],
+			'400 REST with path'    => [ 400, '{"title":"An error occurred","detail":"amount: Is empty","violations":[{"propertyPath":"amount","message":"Is empty","code":"PAY-2828"}]}', 'amount: Is empty (PAY-2828)' ],
+			'422 REST without path' => [ 422, '{"title":"An error occurred","detail":"Refund too fast","violations":[{"propertyPath":null,"message":"Refund too fast","code":"PAY-3000"}]}', 'Refund too fast (PAY-3000)' ],
+			'same text, other path' => [ 400, '{"detail":"amount: Is empty","violations":[{"propertyPath":"amount","message":"Is empty","code":"PAY-1"},{"propertyPath":"currency","message":"Is empty","code":"PAY-1"}]}', 'amount: Is empty Is empty (currency) (PAY-1)' ],
+			'violations only'       => [ 422, '{"violations":[null,{"propertyPath":"amount","message":"Is empty"}]}', 'Is empty (amount)' ],
+			'unexpected types'      => [ 400, '{"title":[],"detail":{},"code":1,"violations":[{"message":[],"propertyPath":{},"code":[]}]}', 'Error response from Pay.nl with status code 400.' ],
+			'429 empty'             => [ 429, '', 'Too many requests to Pay. (HTTP status code 429). Please try again later.' ],
+			'500 empty'             => [ 500, '', 'Error response from Pay.nl with status code 500.' ],
+			'400 empty object'      => [ 400, '{}', 'Error response from Pay.nl with status code 400.' ],
+			'200 described error'   => [ 200, '{"title":"An error occurred"}', 'An error occurred' ],
+			'200 empty'             => [ 200, '', 'Unknown response from Pay.nl with status code 200.' ],
+			'200 invalid JSON'      => [ 200, '{', 'Unknown response from Pay.nl with status code 200.' ],
+		];
+	}
+
+	/**
+	 * Test transport error.
+	 */
+	public function test_transport_error() {
+		$this->mock_response( new \WP_Error( 'http_request_failed', 'Connection timed out' ) );
+
+		$exception = $this->get_request_exception();
+
+		$this->assertSame( 'Request to Pay.nl failed: "Connection timed out".', $exception->getMessage() );
+		$this->assertInstanceOf( \Pronamic\WordPress\Http\Exceptions\Exception::class, $exception->getPrevious() );
+		$this->assertStringNotContainsString( 'test-api-token', $exception->getMessage() );
+	}
 }

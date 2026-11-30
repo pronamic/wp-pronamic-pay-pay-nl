@@ -116,37 +116,37 @@ class Client {
 					/* translators: %s: error message */
 					__( 'Request to Pay.nl failed: "%s".', 'pronamic-pay-pay-nl' ),
 					$e->getMessage()
-				)
+				),
+				0,
+				$e
 			);
 		}
 
-		// Body.
-		$body = $response->body();
-
-		$result = \json_decode( $body );
+		$status = (int) $response->status();
 
 		// NULL is returned if the JSON cannot be decoded.
+		$result = \json_decode( $response->body() );
+
+		// Error described by Pay.
+		if ( is_object( $result ) && ( $status >= 400 || isset( $result->title ) || isset( $result->detail ) ) ) {
+			$message = $this->parse_error_message( $result );
+
+			if ( '' !== $message ) {
+				throw new \Exception( $message );
+			}
+		}
+
+		// Error without description, for example due to an empty response body.
+		if ( $status >= 400 ) {
+			throw new \Exception( $this->get_status_error_message( $status ) );
+		}
+
 		if ( ! is_object( $result ) ) {
 			throw new \Exception(
 				\sprintf(
 					/* translators: %s: HTTP status code */
 					__( 'Unknown response from Pay.nl with status code %s.', 'pronamic-pay-pay-nl' ),
-					$response->status()
-				)
-			);
-		}
-
-		// Error.
-		if ( isset( $result->title ) || isset( $result->detail ) ) {
-			throw new \Exception( $this->parse_error_message( $result ) );
-		}
-
-		if ( $response->status() >= 400 ) {
-			throw new \Exception(
-				\sprintf(
-					/* translators: %s: HTTP status code */
-					__( 'Error response from Pay.nl with status code %s.', 'pronamic-pay-pay-nl' ),
-					$response->status()
+					$status
 				)
 			);
 		}
@@ -155,37 +155,96 @@ class Client {
 	}
 
 	/**
+	 * Get error message for HTTP status code.
+	 *
+	 * Pay. responds to invalid credentials with a `401` or `403` status code and an empty body.
+	 *
+	 * @link https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12
+	 *
+	 * @param int $status HTTP status code.
+	 * @return string
+	 */
+	private function get_status_error_message( int $status ): string {
+		switch ( $status ) {
+			case 401:
+			case 403:
+				/* translators: %s: HTTP status code */
+				$message = __( 'Pay. denied the request (HTTP status code %s). Please check the token code, API token and service ID in the gateway configuration.', 'pronamic-pay-pay-nl' );
+				break;
+			case 429:
+				/* translators: %s: HTTP status code */
+				$message = __( 'Too many requests to Pay. (HTTP status code %s). Please try again later.', 'pronamic-pay-pay-nl' );
+				break;
+			default:
+				/* translators: %s: HTTP status code */
+				$message = __( 'Error response from Pay.nl with status code %s.', 'pronamic-pay-pay-nl' );
+		}
+
+		return \sprintf( $message, $status );
+	}
+
+	/**
 	 * Parse error message from result object.
 	 *
 	 * @param object $result Result.
-	 * @return string
+	 * @return string Error message, empty if the result does not describe an error.
 	 *
 	 * @link https://developer.pay.nl/docs/error-codes
 	 */
-	private function parse_error_message( $result ) {
+	private function parse_error_message( $result ): string {
 		$message = '';
 
-		if ( \property_exists( $result, 'detail' ) && null !== $result->detail ) {
-			$message = $result->detail;
-		} elseif ( \property_exists( $result, 'title' ) && null !== $result->title ) {
-			$message = $result->title;
-		}
+		// The detail can be an empty string, in that case use the title.
+		foreach ( [ $result->detail ?? null, $result->title ?? null ] as $text ) {
+			if ( is_string( $text ) && '' !== trim( $text ) ) {
+				$message = trim( $text );
 
-		if ( \property_exists( $result, 'violations' ) && is_array( $result->violations ) ) {
-			foreach ( $result->violations as $violation ) {
-				if ( ! is_object( $violation ) || ! isset( $violation->message ) ) {
-					continue;
-				}
-
-				$message .= ' ' . $violation->message;
-
-				if ( \property_exists( $violation, 'propertyPath' ) && null !== $violation->propertyPath ) {
-					$message .= ' (' . $violation->propertyPath . ')';
-				}
+				break;
 			}
 		}
 
-		return (string) $message;
+		$codes = [ $result->code ?? null ];
+
+		$violations = $result->violations ?? null;
+
+		foreach ( is_array( $violations ) ? $violations : [] as $violation ) {
+			if ( ! is_object( $violation ) ) {
+				continue;
+			}
+
+			$codes[] = $violation->code ?? null;
+
+			$text = $violation->message ?? null;
+			$path = $violation->propertyPath ?? null;
+
+			if ( ! is_string( $text ) || '' === trim( $text ) ) {
+				continue;
+			}
+
+			$text     = trim( $text );
+			$has_path = is_string( $path ) && '' !== $path;
+
+			// The REST API repeats violations in the detail, as "message" or "path: message".
+			if ( str_contains( $message, $has_path ? $path . ': ' . $text : $text ) ) {
+				continue;
+			}
+
+			$message .= ' ' . $text . ( $has_path ? ' (' . $path . ')' : '' );
+		}
+
+		$message = trim( $message );
+
+		if ( '' === $message ) {
+			return '';
+		}
+
+		$codes = array_unique( array_filter( $codes, fn( $code ) => is_string( $code ) && '' !== $code ) );
+
+		if ( [] !== $codes ) {
+			$message .= ' (' . implode( ', ', $codes ) . ')';
+		}
+
+		return $message;
 	}
 
 	/**

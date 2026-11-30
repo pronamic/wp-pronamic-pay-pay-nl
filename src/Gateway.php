@@ -397,6 +397,8 @@ class Gateway extends Core_Gateway {
 	 * Update status of the specified payment.
 	 *
 	 * @param Payment $payment Payment.
+	 * @return void
+	 * @throws \Exception Throws exception when retrieving the order status from Pay.nl fails.
 	 */
 	public function update_status( Payment $payment ) {
 		$transaction_id = $payment->get_transaction_id();
@@ -405,12 +407,8 @@ class Gateway extends Core_Gateway {
 			return;
 		}
 
-		try {
-			// Get order status.
-			$result = $this->client->get_order_status( $transaction_id );
-		} catch ( \Exception $e ) {
-			return;
-		}
+		// Get order status.
+		$result = $this->client->get_order_status( $transaction_id );
 
 		if ( ! isset( $result->status->code ) ) {
 			return;
@@ -462,17 +460,6 @@ class Gateway extends Core_Gateway {
 		}
 
 		$result = $this->client->create_refund( $transaction_id, $request );
-
-		// Check refund result.
-		if ( isset( $result->title ) ) {
-			throw new \Exception(
-				sprintf(
-					/* translators: %s: transaction ID */
-					__( 'Unable to create refund for transaction with transaction ID: %s', 'pronamic-pay-pay-nl' ),
-					$transaction_id
-				)
-			);
-		}
 
 		// Refund ID.
 		if ( isset( $result->refundedTransactions[0]->refund->id ) ) {

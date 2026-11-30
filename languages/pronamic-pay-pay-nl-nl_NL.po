@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pronamic Pay with Pay. 4.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pronamic-pay-pay-nl\n"
-"POT-Creation-Date: 2026-11-30T14:24:59+00:00\n"
-"PO-Revision-Date: 2026-11-30 15:25+0100\n"
+"POT-Creation-Date: 2026-11-30T14:53:13+00:00\n"
+"PO-Revision-Date: 2026-11-30 15:53+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: nl_NL\n"
@@ -47,26 +47,32 @@ msgid "Request to Pay.nl failed: \"%s\"."
 msgstr "Verzoek aan Pay.nl mislukt: \"%s\"."
 
 #. translators: %s: HTTP status code
-#: src/Client.php:133
+#: src/Client.php:148
 #, php-format
 msgid "Unknown response from Pay.nl with status code %s."
 msgstr "Onbekende reactie van Pay.nl met statuscode %s."
 
 #. translators: %s: HTTP status code
-#: src/Client.php:148
+#: src/Client.php:172
+#, php-format
+msgid "Pay. denied the request (HTTP status code %s). Please check the token code, API token and service ID in the gateway configuration."
+msgstr "Pay. heeft het verzoek geweigerd (HTTP-statuscode %s). Controleer de tokencode, het API-token en het service-ID in de gatewayconfiguratie."
+
+#. translators: %s: HTTP status code
+#: src/Client.php:176
+#, php-format
+msgid "Too many requests to Pay. (HTTP status code %s). Please try again later."
+msgstr "Te veel verzoeken aan Pay. (HTTP-statuscode %s). Probeer het later opnieuw."
+
+#. translators: %s: HTTP status code
+#: src/Client.php:180
 #, php-format
 msgid "Error response from Pay.nl with status code %s."
 msgstr "Foutreactie van Pay.nl met statuscode %s."
 
-#: src/Gateway.php:444
+#: src/Gateway.php:442
 msgid "Unable to create refund for payment without transaction ID."
 msgstr "Kan geen terugbetaling aanmaken voor een betaling zonder transactie-ID."
-
-#. translators: %s: transaction ID
-#: src/Gateway.php:471
-#, php-format
-msgid "Unable to create refund for transaction with transaction ID: %s"
-msgstr "Kan geen terugbetaling aanmaken voor de transactie met transactie-ID: %s"
 
 #: src/Integration.php:54
 msgid "Token code"

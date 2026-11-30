@@ -11,6 +11,13 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 - Switched to the SolveBeam WordPress plugin boilerplate setup; the repository can now be built and used as a standalone plugin.
 - Raised the minimum PHP version to 8.3.
 - Changed the text domain from `pronamic_ideal` to `pronamic-pay-pay-nl`.
+- Improved error messages for denied requests and rate limiting, and added Pay. error codes to error messages ([#12](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12)).
+- Errors while updating the payment status are now added as payment note ([#12](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12)).
+
+### Fixed
+
+- Fixed empty error message if Pay. responds with an empty error detail ([#12](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12)).
+- Fixed duplicate text in error messages with violations ([#12](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12)).
 
 ### Removed
 
