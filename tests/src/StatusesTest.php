@@ -31,6 +31,8 @@ class StatusesTest extends \PHPUnit_Framework_TestCase {
 			[ Statuses::PAID, Core_Statuses::SUCCESS ],
 			[ Statuses::PARTLY_CAPTURED, Core_Statuses::AUTHORIZED ],
 			[ Statuses::CANCELLED, Core_Statuses::CANCELLED ],
+			[ Statuses::DENIED_BY_CONSUMER, Core_Statuses::CANCELLED ],
+			[ Statuses::DENIED_BY_PROCESSOR, Core_Statuses::FAILURE ],
 			[ 'not existing status', null ],
 		];
 	}
