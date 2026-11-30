@@ -144,13 +144,13 @@ class Statuses {
 
 			case self::CANCELLED:
 			case self::DENIED_BY_CONSUMER:
-			case self::DENIED_BY_PROCESSOR:
 			case self::VOIDED:
 				return Core_Statuses::CANCELLED;
 
 			case self::EXPIRED:
 				return Core_Statuses::EXPIRED;
 
+			case self::DENIED_BY_PROCESSOR:
 			case self::FAILURE:
 				return Core_Statuses::FAILURE;
 
