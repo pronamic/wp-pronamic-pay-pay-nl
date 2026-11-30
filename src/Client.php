@@ -37,7 +37,7 @@ class Client {
 	/**
 	 * Token code.
 	 *
-	 * @var string
+	 * @var string|null
 	 */
 	private $token_code;
 
@@ -67,12 +67,18 @@ class Client {
 	 * - Token code (AT-…) as username and API token as password, or
 	 * - Service ID (SL-…) as username and secret as password.
 	 *
+	 * The token code is optional, configurations created for the previous API only have
+	 * an API token. Pay. also accepts the literal username `token` in combination
+	 * with the API token as password.
+	 *
 	 * @return string
 	 *
 	 * @link https://developer.pay.nl/docs/create-an-order#12-authentication
 	 */
 	private function get_authorization_header() {
-		return 'Basic ' . base64_encode( $this->token_code . ':' . $this->token ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+		$username = ( null === $this->token_code || '' === $this->token_code ) ? 'token' : $this->token_code;
+
+		return 'Basic ' . base64_encode( $username . ':' . $this->token ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 	}
 
 	/**

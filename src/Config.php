@@ -16,9 +16,9 @@ use Pronamic\WordPress\Pay\Core\GatewayConfig;
  */
 class Config extends GatewayConfig implements JsonSerializable {
 	/**
-	 * Token code (AT-…), used as username for HTTP Basic authentication.
+	 * Token code (AT-…), optional, used as username for HTTP Basic authentication.
 	 *
-	 * @var string
+	 * @var string|null
 	 */
 	public $token_code;
 

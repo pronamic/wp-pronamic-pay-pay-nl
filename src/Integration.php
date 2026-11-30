@@ -54,7 +54,7 @@ class Integration extends AbstractGatewayIntegration {
 			'title'    => \__( 'Token code', 'pronamic_ideal' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
-			'tooltip'  => \__( 'Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic_ideal' ),
+			'tooltip'  => \__( 'Optional. Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic_ideal' ),
 		];
 
 		$fields[] = [
