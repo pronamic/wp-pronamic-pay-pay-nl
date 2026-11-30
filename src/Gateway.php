@@ -92,33 +92,35 @@ class Gateway extends Core_Gateway {
     }
 
 
-    /**
-     * Maybe enrich payment methods.
-     *
-     * @return void
-     */
-    private function maybe_enrich_payment_methods() {
-        $cache_key = 'pronamic_pay_pay_payment_methods_' . \md5( (string) \wp_json_encode( $this->config ) );
-        $pay_payment_methods = \get_transient( $cache_key );
+	/**
+	 * Maybe enrich payment methods.
+	 *
+	 * @return void
+	 */
+	private function maybe_enrich_payment_methods() {
+		$cache_key = 'pronamic_pay_pay_payment_methods_' . \md5( (string) \wp_json_encode( $this->config ) );
 
-        if ( false === $pay_payment_methods ) {
-            $pay_payment_methods = $this->client->get_payment_methods();
-            \set_transient( $cache_key, $pay_payment_methods, \DAY_IN_SECONDS );
-        }
-//
-        foreach ( $this->payment_methods as $payment_method ) {
-            $pay_payment_method = Methods::transform($payment_method->get_id());
-            $core_payment_method = $this->get_payment_method($payment_method->get_id());
+		$pay_payment_methods = \get_transient( $cache_key );
 
-            if(array_key_exists($pay_payment_method, $pay_payment_methods)) {
-                $core_payment_method->set_status('active');
-            } else {
-                $core_payment_method->set_status('inactive');
-            }
-        }
+		if ( ! \is_array( $pay_payment_methods ) || [] === $pay_payment_methods ) {
+			$pay_payment_methods = $this->client->get_payment_methods();
 
-        return;
-    }
+			// Without payment methods the activation status is unknown, so don't cache and try again next time.
+			if ( [] === $pay_payment_methods ) {
+				return;
+			}
+
+			\set_transient( $cache_key, $pay_payment_methods, \DAY_IN_SECONDS );
+		}
+
+		foreach ( $this->payment_methods as $payment_method ) {
+			$pay_payment_method = Methods::transform( $payment_method->get_id() );
+
+			$is_active = null !== $pay_payment_method && \array_key_exists( $pay_payment_method, $pay_payment_methods );
+
+			$payment_method->set_status( $is_active ? 'active' : 'inactive' );
+		}
+	}
 
 	/**
 	 * Get customer request data.
