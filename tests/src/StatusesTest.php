@@ -29,6 +29,7 @@ class StatusesTest extends \PHPUnit_Framework_TestCase {
 	public function states_matrix_provider() {
 		return [
 			[ Statuses::PAID, Core_Statuses::SUCCESS ],
+			[ Statuses::PARTLY_CAPTURED, Core_Statuses::AUTHORIZED ],
 			[ Statuses::CANCELLED, Core_Statuses::CANCELLED ],
 			[ 'not existing status', null ],
 		];
