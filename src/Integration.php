@@ -32,12 +32,36 @@ class Integration extends AbstractGatewayIntegration {
 				'register_url'  => 'https://www.pay.nl/registreren/?id=M-7393-3100',
 				'provider'      => 'pay_nl',
 				'manual_url'    => 'https://www.pronamicpay.com/en/manuals/how-to-connect-pay-nl-to-wordpress-with-pronamic-pay/',
+				'supports'      => [
+					'payment_status_request',
+					'refunds',
+					'webhook',
+					'webhook_log',
+					'webhook_no_config',
+				],
 			]
 		);
 
 		parent::__construct( $args );
 
 		add_filter( 'pronamic_payment_provider_url_pay_nl', [ $this, 'payment_provider_url' ], 10, 2 );
+	}
+
+	/**
+	 * Setup gateway integration.
+	 *
+	 * @return void
+	 */
+	public function setup() {
+		// Check if dependencies are met and integration is active.
+		if ( ! $this->is_active() ) {
+			return;
+		}
+
+		// Exchange controller.
+		$exchange_controller = new ExchangeController();
+
+		$exchange_controller->setup();
 	}
 
 	/**

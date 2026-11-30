@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T14:53:13+00:00\n"
+"POT-Creation-Date: 2026-11-30T15:24:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pronamic-pay-pay-nl\n"
@@ -69,30 +69,40 @@ msgstr ""
 msgid "Error response from Pay.nl with status code %s."
 msgstr ""
 
-#: src/Gateway.php:442
+#. translators: %d: Action Scheduler action ID
+#: src/ExchangeController.php:115
+#, php-format
+msgid "Pay. exchange call received. The payment status will be requested asynchronously via action ID %d."
+msgstr ""
+
+#: src/ExchangeController.php:120
+msgid "Pay. exchange call received. The payment status will be requested immediately."
+msgstr ""
+
+#: src/Gateway.php:481
 msgid "Unable to create refund for payment without transaction ID."
 msgstr ""
 
-#: src/Integration.php:54
+#: src/Integration.php:78
 msgid "Token code"
 msgstr ""
 
-#: src/Integration.php:57
+#: src/Integration.php:81
 msgid "Optional. Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard."
 msgstr ""
 
-#: src/Integration.php:63
+#: src/Integration.php:87
 msgid "API token"
 msgstr ""
 
-#: src/Integration.php:66
+#: src/Integration.php:90
 msgid "API token as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard."
 msgstr ""
 
-#: src/Integration.php:72
+#: src/Integration.php:96
 msgid "Service ID"
 msgstr ""
 
-#: src/Integration.php:75
+#: src/Integration.php:99
 msgid "Service ID as mentioned at <strong>Settings → Sales locations</strong> in the Pay. dashboard."
 msgstr ""
