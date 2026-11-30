@@ -221,8 +221,8 @@ class Gateway extends Core_Gateway {
 	 */
 	private function get_request_order( Payment $payment ) {
 		$order = [
-			'invoiceDate'  => $payment->get_date()->format( 'd-m-Y' ),
-			'deliveryDate' => $payment->get_date()->format( 'd-m-Y' ),
+			'invoiceDate'  => $payment->get_date()->format( \DATE_ATOM ),
+			'deliveryDate' => $payment->get_date()->format( \DATE_ATOM ),
 		];
 
 		$delivery_address = $this->get_request_address( $payment->get_shipping_address() );
