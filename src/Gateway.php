@@ -2,7 +2,6 @@
 
 namespace Pronamic\WordPress\Pay\Gateways\PayNL;
 
-use Pronamic\WordPress\Money\Money;
 use Pronamic\WordPress\Pay\Core\Gateway as Core_Gateway;
 use Pronamic\WordPress\Pay\Core\PaymentMethod;
 use Pronamic\WordPress\Pay\Core\PaymentMethods;
@@ -478,16 +477,6 @@ class Gateway extends Core_Gateway {
 		// Refund ID.
 		if ( isset( $result->refundedTransactions[0]->refund->id ) ) {
 			$refund->psp_id = $result->refundedTransactions[0]->refund->id;
-		}
-
-		// Update payment refunded amount.
-		if ( isset( $result->amountRefunded->value, $result->amountRefunded->currency ) ) {
-			$refunded_amount = new Money(
-				$result->amountRefunded->value / 100,
-				$result->amountRefunded->currency
-			);
-
-			$payment->set_refunded_amount( $refunded_amount );
 		}
 	}
 }
