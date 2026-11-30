@@ -140,7 +140,6 @@ class Statuses {
 	public static function transform( $status ) {
 		switch ( (int) $status ) {
 			case self::PAID:
-			case self::PARTLY_CAPTURED:
 				return Core_Statuses::SUCCESS;
 
 			case self::CANCELLED:
@@ -160,6 +159,7 @@ class Statuses {
 				return Core_Statuses::ON_HOLD;
 
 			case self::AUTHORIZED:
+			case self::PARTLY_CAPTURED:
 				return Core_Statuses::AUTHORIZED;
 
 			case self::PENDING:
