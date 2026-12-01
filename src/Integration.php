@@ -16,6 +16,13 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  */
 class Integration extends AbstractGatewayIntegration {
 	/**
+	 * Exchange controller, shared by all Pay. integrations.
+	 *
+	 * @var ExchangeController|null
+	 */
+	private static $exchange_controller;
+
+	/**
 	 * Construct Pay.nl integration.
 	 *
 	 * @param array<string, mixed> $args Arguments.
@@ -58,10 +65,21 @@ class Integration extends AbstractGatewayIntegration {
 			return;
 		}
 
-		// Exchange controller.
-		$exchange_controller = new ExchangeController();
+		/**
+		 * Exchange controller.
+		 *
+		 * The exchange route and status check are not specific to an integration,
+		 * so these are set up once. Plugins can register multiple Pay. integrations,
+		 * for example for ING Checkout, and each extra setup would result in an
+		 * extra status request at Pay. for every exchange call.
+		 */
+		if ( null !== self::$exchange_controller ) {
+			return;
+		}
 
-		$exchange_controller->setup();
+		self::$exchange_controller = new ExchangeController();
+
+		self::$exchange_controller->setup();
 	}
 
 	/**
