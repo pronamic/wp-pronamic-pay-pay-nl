@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-30T14:53:13+00:00\n"
-"PO-Revision-Date: 2026-11-30T18:21:59+00:00\n"
+"PO-Revision-Date: 2026-12-01T08:39:56+00:00\n"
 "Language: nl_NL\n"
 "X-Generator: Poedit 3.10\n"
 "X-Domain: pronamic-pay-pay-nl\n"
@@ -84,26 +84,26 @@ msgstr "Exchange-aanroep van Pay. ontvangen. De betaalstatus wordt direct opgevr
 msgid "Unable to create refund for payment without transaction ID."
 msgstr "Kan geen terugbetaling aanmaken voor een betaling zonder transactie-ID."
 
-#: src/Integration.php:78
+#: src/Integration.php:96
 msgid "Token code"
 msgstr "Tokencode"
 
-#: src/Integration.php:81
+#: src/Integration.php:99
 msgid "Optional. Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard."
 msgstr "Optioneel. Tokencode zoals vermeld bij <strong>Merchant → Bedrijfsinformatie</strong> in het Pay.-dashboard."
 
-#: src/Integration.php:87
+#: src/Integration.php:105
 msgid "API token"
 msgstr "API-token"
 
-#: src/Integration.php:90
+#: src/Integration.php:108
 msgid "API token as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard."
 msgstr "API-token zoals vermeld bij <strong>Merchant → Bedrijfsinformatie</strong> in het Pay.-dashboard."
 
-#: src/Integration.php:96
+#: src/Integration.php:114
 msgid "Service ID"
 msgstr "Service-ID"
 
-#: src/Integration.php:99
+#: src/Integration.php:117
 msgid "Service ID as mentioned at <strong>Settings → Sales locations</strong> in the Pay. dashboard."
 msgstr "Service-ID zoals vermeld bij <strong>Instellingen → Verkooplocaties</strong> in het Pay.-dashboard."

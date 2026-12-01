@@ -6,9 +6,15 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+## [4.8.1] - 2026-12-01
+
 ### Fixed
 
-- Fixed the payment status being requested multiple times for each exchange call if multiple Pay. integrations are registered, for example for ING Checkout in the Pronamic Pay plugin.
+- Fixed the payment status being requested multiple times for each exchange call if multiple Pay. integrations are registered, for example for ING Checkout in the Pronamic Pay plugin ([#30](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/30)).
+
+Full set of changes: [`4.8.0...4.8.1`][4.8.1]
+
+[4.8.1]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/v4.8.0...v4.8.1
 
 ## [4.8.0] - 2026-11-30
 
@@ -279,7 +285,7 @@ Full set of changes: [`4.4.0...4.5.0`][4.5.0]
 ## 1.0.0 - 2014-12-15
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/v4.8.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/v4.8.1...HEAD
 [4.4.0]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/4.3.0...4.4.0
 [4.3.0]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/4.2.0...4.3.0
 [4.2.0]: https://github.com/pronamic/wp-pronamic-pay-pay-nl/compare/4.1.0...4.2.0

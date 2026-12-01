@@ -4,7 +4,7 @@
  * Plugin URI: https://github.com/pronamic/wp-pronamic-pay-pay-nl
  * Description: Accept payments in WordPress via Pay. with the Pronamic Pay payment processing library.
  *
- * Version: 4.8.0
+ * Version: 4.8.1
  * Requires at least: 5.9
  * Requires PHP: 8.3
  *
