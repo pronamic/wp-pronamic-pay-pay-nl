@@ -6,6 +6,10 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+### Fixed
+
+- Fixed the payment status being requested multiple times for each exchange call if multiple Pay. integrations are registered, for example for ING Checkout in the Pronamic Pay plugin.
+
 ## [4.8.0] - 2026-11-30
 
 ### Added

@@ -346,6 +346,28 @@ class ExchangeControllerTest extends \WP_UnitTestCase {
 	}
 
 	/**
+	 * Test the exchange controller is set up once for multiple integrations.
+	 */
+	public function test_setup_once_for_multiple_integrations() {
+		$count = fn() => count( $GLOBALS['wp_filter']['pronamic_pay_pay_nl_exchange_status_check']->callbacks[10] ?? [] );
+
+		$this->assertSame( 1, $count() );
+
+		foreach ( [ 'ing-checkout', 'ing-checkout-test' ] as $id ) {
+			$integration = new Integration(
+				[
+					'id'       => $id,
+					'provider' => 'ing',
+				]
+			);
+
+			$integration->setup();
+		}
+
+		$this->assertSame( 1, $count() );
+	}
+
+	/**
 	 * Test other REST API routes are served by WordPress.
 	 */
 	public function test_other_route() {
